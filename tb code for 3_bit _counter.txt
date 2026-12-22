@@ -1,0 +1,20 @@
+module tb_up_down_counter();
+        reg clk,rst,m;
+        wire [2:0]Q;
+up_down_counter_3bit uut(.clk(clk),.rst(rst),.m(m),.Q(Q));
+        initial begin
+        clk=0;
+        forever #3
+        clk=~clk;
+        end
+        initial begin
+        $monitor("time=%0t | rst=%b | m=%b | Q=%b", $time, rst, m, Q);
+        
+        rst=1;
+        m=0; #10
+        rst=0;
+        m=0;#60 // up counting
+        m=1;#60 // down counting
+        $finish;
+        end
+        endmodule
